@@ -443,6 +443,17 @@ details[open] {
 .contact-form button:hover {
   background: #fcd000;
 }
+.form-status {
+  max-width: 400px;
+  margin: 15px auto 0;
+  font-weight: 600;
+}
+.form-status--success {
+  color: #176b36;
+}
+.form-status--error {
+  color: #b42318;
+}
 .social-links {
   margin-top: 30px;
 }
@@ -2660,6 +2671,7 @@ header.hero{ margin-top:0 !important; }
     <textarea id="cf-message" name="message" rows="4" placeholder="Komentarz (wymagane)" required></textarea>
 
     <button type="submit" class="btn-send">Wyślij</button>
+    <p class="form-status" id="contact-form-status" role="status" aria-live="polite" hidden></p>
   </form>
 <p class="form-rodo">Wysyłając formularz, przekazujesz nam swoje dane w celu obsługi zgłoszenia, kontaktu w sprawie zajęć oraz podjęcia działań zmierzających do zawarcia umowy. Administratorem danych jest Language Center Step by Step Sp. z o.o. Szczegółowe informacje dotyczące przetwarzania danych osobowych oraz przysługujących Ci praw znajdziesz w <a href="polityka-prywatnosci.html">Polityce prywatności</a>.</p>
 
@@ -2847,7 +2859,13 @@ window.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
 
     const btn = form.querySelector('.btn-send') || form.querySelector('button[type="submit"]');
+    const status = form.querySelector('#contact-form-status');
     const original = btn ? btn.textContent : '';
+    if (status) {
+      status.hidden = true;
+      status.textContent = '';
+      status.classList.remove('form-status--success', 'form-status--error');
+    }
     if (btn) { btn.disabled = true; btn.textContent = 'Wysyłam…'; }
 
     const data = {
@@ -2864,10 +2882,20 @@ window.addEventListener('DOMContentLoaded', () => {
       track('Lead', { content_name: 'Contact form PL' });
 
       if (btn) btn.textContent = "Wysłano ✅";
+      if (status) {
+        status.textContent = 'Dziękujemy! Twoje zgłoszenie zostało wysłane. Wkrótce się z Tobą skontaktujemy.';
+        status.classList.add('form-status--success');
+        status.hidden = false;
+      }
       form.reset();
     } catch (err) {
       console.error(err);
       if (btn) btn.textContent = "Błąd, spróbuj ponownie!!";
+      if (status) {
+        status.textContent = 'Nie udało się wysłać zgłoszenia. Spróbuj ponownie.';
+        status.classList.add('form-status--error');
+        status.hidden = false;
+      }
     } finally {
       if (btn) {
         setTimeout(() => {

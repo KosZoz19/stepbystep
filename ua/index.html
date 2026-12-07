@@ -441,6 +441,17 @@ details[open] {
 .contact-form button:hover {
   background: #fcd000;
 }
+.form-status {
+  max-width: 400px;
+  margin: 15px auto 0;
+  font-weight: 600;
+}
+.form-status--success {
+  color: #176b36;
+}
+.form-status--error {
+  color: #b42318;
+}
 .social-links {
   margin-top: 30px;
 }
@@ -2661,6 +2672,7 @@ header.hero{ margin-top:0 !important; }
     <textarea id="cf-message" name="message" rows="4" placeholder="Коментар (обов'язково)" required></textarea>
 
     <button type="submit" class="btn-send">Надіслати</button>
+    <p class="form-status" id="contact-form-status" role="status" aria-live="polite" hidden></p>
   </form>
 <p class="form-rodo">Надсилаючи форму, ви передаєте нам свої дані для опрацювання заявки, зв’язку щодо занять та вжиття дій, спрямованих на укладення договору. Адміністратором даних є Language Center Step by Step Sp. z o.o. Детальну інформацію про обробку персональних даних та ваші права ви знайдете в <a href="polityka-prywatnosci.html">Політиці приватності</a>.</p>
 
@@ -2839,7 +2851,13 @@ window.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
 
     const btn = form.querySelector('.btn-send') || form.querySelector('button[type="submit"]');
+    const status = form.querySelector('#contact-form-status');
     const original = btn ? btn.textContent : '';
+    if (status) {
+      status.hidden = true;
+      status.textContent = '';
+      status.classList.remove('form-status--success', 'form-status--error');
+    }
     if (btn) { btn.disabled = true; btn.textContent = 'Відправляю…'; }
 
     const data = {
@@ -2856,10 +2874,20 @@ window.addEventListener('DOMContentLoaded', () => {
       track('Lead', { content_name: 'Contact form UA' });
 
       if (btn) btn.textContent = "Надіслано ✅";
+      if (status) {
+        status.textContent = 'Дякуємо! Вашу заявку успішно надіслано. Ми зв’яжемося з вами найближчим часом.';
+        status.classList.add('form-status--success');
+        status.hidden = false;
+      }
       form.reset();
     } catch (err) {
       console.error(err);
       if (btn) btn.textContent = "Помилка, спробуйте ще раз!!";
+      if (status) {
+        status.textContent = 'Не вдалося надіслати заявку. Будь ласка, спробуйте ще раз.';
+        status.classList.add('form-status--error');
+        status.hidden = false;
+      }
     } finally {
       if (btn) {
         setTimeout(() => {
