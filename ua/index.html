@@ -2168,18 +2168,8 @@ header.hero{ margin-top:0 !important; }
 <!-- Adult English Enrollment Campaign -->
 <section id="adult-enrollment" style="padding: 50px 20px; background: #f7f8fb; max-width: 1150px; margin: 40px auto; border-radius: 20px; border: 1px solid #e6eaf2;">
   <div style="text-align: center; margin-bottom: 40px;">
-    <p style="color: #1749c3; font-size: 13px; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase;">Набір — початок 4 грудня 2026</p>
     <h2 style="font-size: 2rem; font-weight: 800; color: #18243b; margin: 10px 0;">Англійська для дорослих — рівні A1 і A2</h2>
     <p style="color: #4d5a72; font-size: 16px; max-width: 600px; margin: 0 auto;">Говоріть англійською з перших занять. Практичні розмови. Реальні ситуації. Більше впевненості в собі.</p>
-    <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px; padding:14px 18px; border-radius:var(--r-md); background:linear-gradient(112deg,#fff3a6 0%,#ffd84d 100%); color:#0a2a6b;">
-      <div style="font-size:13px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; text-align:center;">До початку курсу:</div>
-      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-        <div style="display:flex; flex-direction:column; align-items:center; gap:2px; background:rgba(255,255,255,.5); padding:8px 12px; border-radius:10px;"><span style="font-family:Montserrat,sans-serif; font-size:20px; font-weight:800;" id="cd-days">00</span><span style="font-size:11px; font-weight:600; opacity:.85;">днів</span></div>
-        <div style="display:flex; flex-direction:column; align-items:center; gap:2px; background:rgba(255,255,255,.5); padding:8px 12px; border-radius:10px;"><span style="font-family:Montserrat,sans-serif; font-size:20px; font-weight:800;" id="cd-hours">00</span><span style="font-size:11px; font-weight:600; opacity:.85;">годин</span></div>
-        <div style="display:flex; flex-direction:column; align-items:center; gap:2px; background:rgba(255,255,255,.5); padding:8px 12px; border-radius:10px;"><span style="font-family:Montserrat,sans-serif; font-size:20px; font-weight:800;" id="cd-mins">00</span><span style="font-size:11px; font-weight:600; opacity:.85;">хвилин</span></div>
-        <div style="display:flex; flex-direction:column; align-items:center; gap:2px; background:rgba(255,255,255,.5); padding:8px 12px; border-radius:10px;"><span style="font-family:Montserrat,sans-serif; font-size:20px; font-weight:800;" id="cd-secs">00</span><span style="font-size:11px; font-weight:600; opacity:.85;">секунд</span></div>
-      </div>
-    </div>
   </div>
   <div style="margin:0 0 32px; padding:24px; border:1px solid #e6eaf2; border-radius:16px; background:#fff;">
     <div style="text-align:center; margin-bottom:20px;">
@@ -2269,7 +2259,6 @@ header.hero{ margin-top:0 !important; }
               <span style="display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border: 1px solid #d5dceb; border-radius: 999px; background: #f7f8fb; color: #4d5a72; font-size: 12px; font-weight: 700;">Понеділок 18:00</span>
               <span style="display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border: 1px solid #d5dceb; border-radius: 999px; background: #f7f8fb; color: #4d5a72; font-size: 12px; font-weight: 700;">П’ятниця 19:00</span>
             </div>
-            <p style="margin: 0 0 12px; color: #4d5a72; font-size: 14px;"><strong>Старт: 4 грудня 2026</strong></p>
           </div>
           <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="width: 100%; padding: 14px; border: 0; border-radius: 10px; background: #1749c3; color: #fff; font-family: Montserrat, sans-serif; font-size: 15px; font-weight: 700; cursor: pointer;">Записатися на A1</button>
         </div>
@@ -2301,7 +2290,6 @@ header.hero{ margin-top:0 !important; }
               <span style="display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border: 1px solid #d5dceb; border-radius: 999px; background: #f7f8fb; color: #4d5a72; font-size: 12px; font-weight: 700;">Середа 18:00</span>
               <span style="display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border: 1px solid #d5dceb; border-radius: 999px; background: #f7f8fb; color: #4d5a72; font-size: 12px; font-weight: 700;">Субота 11:00</span>
             </div>
-            <p style="margin: 0 0 12px; color: #4d5a72; font-size: 14px;"><strong>Старт: 5 грудня 2026</strong></p>
           </div>
           <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="width: 100%; padding: 14px; border: 0; border-radius: 10px; background: #1749c3; color: #fff; font-family: Montserrat, sans-serif; font-size: 15px; font-weight: 700; cursor: pointer;">Записатися на A2</button>
         </div>
@@ -2334,28 +2322,6 @@ header.hero{ margin-top:0 !important; }
   </div>
 </section>
 
-<script>
-(function(){
-  var target = new Date('2026-12-04T00:00:00').getTime();
-  var els = { days: document.getElementById('cd-days'), hours: document.getElementById('cd-hours'), mins: document.getElementById('cd-mins'), secs: document.getElementById('cd-secs') };
-  function update(){
-    var now = new Date().getTime();
-    var diff = target - now;
-    if (diff < 0) diff = 0;
-    var d = Math.floor(diff / (1000*60*60*24));
-    var h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
-    var m = Math.floor((diff % (1000*60*60)) / (1000*60));
-    var s = Math.floor((diff % (1000*60)) / 1000);
-    if (els.days) els.days.textContent = String(d).padStart(2,'0');
-    if (els.hours) els.hours.textContent = String(h).padStart(2,'0');
-    if (els.mins) els.mins.textContent = String(m).padStart(2,'0');
-    if (els.secs) els.secs.textContent = String(s).padStart(2,'0');
-  }
-  update();
-  setInterval(update, 1000);
-})();
-</script>
-
 <!-- Вступ -->
 <section id="intro-section" class="intro-section" data-aos="fade-up">
   <div class="intro-content">
@@ -2384,11 +2350,17 @@ header.hero{ margin-top:0 !important; }
 
   </div>
 </section>
+<section class="promo-campaign" data-aos="zoom-in" style="max-width: 1100px; margin: 34px auto; padding: clamp(24px, 4vw, 40px); border-radius: 16px; background: linear-gradient(135deg, #fff3a6 0%, #ffd84d 60%, #ffc400 100%); color: #0a2a6b; text-align: center; box-shadow: 0 10px 28px rgba(255, 196, 0, .35);">
+  <h2 style="margin: 0 0 10px; font-size: clamp(22px, 4vw, 32px);">🎁 Акція: знижка 50% до 20 грудня</h2>
+  <p style="margin: 0 0 8px; color: #1a1a1a;">Для нових учнів при записі в групу.</p>
+  <p style="margin: 0 0 18px; color: #1a1a1a;">Запишіться до 20 грудня включно, щоб скористатися пропозицією.</p>
+  <button type="button" onclick="document.getElementById('cf-message').value='Хочу записати дитину на груповий курс. Цікавить акція -50%.'; document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="padding: 12px 22px; border: 0; border-radius: 999px; background: linear-gradient(135deg, #007bff 0%, #0056d2 100%); color: #fff; font: 800 16px Montserrat, sans-serif; cursor: pointer;">Записатися на курс</button>
+</section>
 <section id="offers" data-aos="fade-up" style="background: #ffffff; padding: 60px 20px;">
   <h2 style="text-align: center; font-size: 2rem; font-weight: bold; margin-bottom: 40px;">Наші курси</h2>
   <div class="offers">
     
-    <div class="offer is-yellow">
+    <div class="offer is-yellow" id="kids-courses" style="scroll-margin-top: 100px;">
       <h3>👧 Step 1 — Учуся читати англійською (7–8 років)</h3>
       <p>Заняття у формі гри, розвиток базової граматики та читання. Весело і пізнавально!</p>
       <p class="price">💰 2×50 хв/тиждень — 370 zł/міс</p>
