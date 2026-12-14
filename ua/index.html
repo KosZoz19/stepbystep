@@ -737,6 +737,19 @@ details[open] {
 .offer:hover {
   transform: translateY(-4px);
 }
+.offer-cta {
+  display: block;
+  margin-top: 16px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: #1749c3;
+  color: #fff;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+.offer-cta:hover { background: #0a2a6b; }
+.offer-cta:focus-visible { outline: 3px solid #ffd84d; outline-offset: 3px; }
 .offer h3 {
   display: flex;
   align-items: center;
@@ -2155,7 +2168,7 @@ header.hero{ margin-top:0 !important; }
     <p style="margin: 0 0 10px; font-size: clamp(22px, 4vw, 32px); font-weight: 900;">🎁 Акція: знижка 50% до 20 грудня</p>
     <p style="margin: 0 0 8px; color: #1a1a1a;">Для нових учнів при записі в групу.</p>
     <p style="margin: 0 0 18px; color: #1a1a1a;">Запишіться до 20 грудня включно, щоб скористатися пропозицією.</p>
-    <button type="button" onclick="document.getElementById('cf-message').value='Хочу записати дитину на груповий курс. Цікавить акція -50%.'; document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="padding: 12px 22px; border: 0; border-radius: 999px; background: linear-gradient(135deg, #007bff 0%, #0056d2 100%); color: #fff; font: 800 16px Montserrat, sans-serif; cursor: pointer;">Записатися на курс</button>
+    <a href="#kids-courses" onclick="document.getElementById('kids-courses').scrollIntoView({behavior:'smooth'})" style="display:inline-block; padding: 12px 22px; border-radius: 999px; background: linear-gradient(135deg, #007bff 0%, #0056d2 100%); color: #fff; font: 800 16px Montserrat, sans-serif; text-decoration:none;">Переглянути курси</a>
   </div>
 
   <h1 class="hero-title">
@@ -2371,36 +2384,42 @@ header.hero{ margin-top:0 !important; }
       <h3>👧 Step 1 — Учуся читати англійською (7–8 років)</h3>
       <p>Заняття у формі гри, розвиток базової граматики та читання. Весело і пізнавально!</p>
       <p class="price">💰 2×50 хв/тиждень — 370 zł/міс</p>
+      <a class="offer-cta" href="#contact" data-course="Step 1 — англійська для дітей 7–8 років" onclick="document.getElementById('cf-message').value='Хочу записатися на курс: ' + this.getAttribute('data-course') + '.';">Записатися →</a>
     </div>
 
     <div class="offer is-blue">
       <h3>🧒 Step 2 — Англійська на 6 балів (9–11 років)</h3>
       <p>Словниковий запас, граматика, слухання й говоріння — усе в одному курсі для школярів.</p>
       <p class="price">💰 2×50 хв/тиждень — 370 zł/міс</p>
+      <a class="offer-cta" href="#contact" data-course="Step 2 — англійська для дітей 9–11 років" onclick="document.getElementById('cf-message').value='Хочу записатися на курс: ' + this.getAttribute('data-course') + '.';">Записатися →</a>
     </div>
 
     <div class="offer is-yellow">
       <h3>👦 Step 3 — Цікавий світ англійської (11–12 років)</h3>
       <p>Більше граматики, більше корисної лексики, більше говоріння та аудіювання. Вдосконалюємо наші знання!</p>
       <p class="price">💰 2×50 хв/тиждень — 370 zł/міс</p>
+      <a class="offer-cta" href="#contact" data-course="Step 3 — англійська для дітей 11–12 років" onclick="document.getElementById('cf-message').value='Хочу записатися на курс: ' + this.getAttribute('data-course') + '.';">Записатися →</a>
     </div>
 
     <div class="offer is-blue">
       <h3>🎓 Англійська для підлітків (13–17 років)</h3>
       <p>Підготовка до екзаменів, фокусуємо увагу на розвитку та вдосконаленні навичок читання, говоріння, аудіювання та письма.</p>
       <p class="price">💰 2×60 хв/тиждень — 380 zł/міс</p>
+      <a class="offer-cta" href="#contact" data-course="англійська для підлітків 13–17 років" onclick="document.getElementById('cf-message').value='Хочу записатися на курс: ' + this.getAttribute('data-course') + '.';">Записатися →</a>
     </div>
 
     <div class="offer is-yellow">
       <h3>📝 Підготовка до екзамену (8 клас)</h3>
       <p>30+ тестів, пояснення форматів, стратегій і чітке розуміння структури екзамену.</p>
       <p class="price">💰 2×60 хв/тиждень — 380 zł/міс</p>
+      <a class="offer-cta" href="#contact" data-course="підготовка до екзамену (8 клас)" onclick="document.getElementById('cf-message').value='Хочу записатися на курс: ' + this.getAttribute('data-course') + '.';">Записатися →</a>
     </div>
 
     <div class="offer is-blue">
       <h3>🧑‍💼 Англійська для дорослих (A1–B1)</h3>
       <p>Гнучкий підхід, приємна атмосфера, акцент на практику. Почни говорити впевнено!</p>
       <p class="price">💰 2×90 хв/тиждень — 440 zł/міс, пакет учня — 410 zł</p>
+      <a class="offer-cta" href="#contact" data-course="англійська для дорослих (A1–B1)" onclick="document.getElementById('cf-message').value='Хочу записатися на курс: ' + this.getAttribute('data-course') + '.';">Записатися →</a>
       <p><a href="#adult-enrollment" style="font-weight:800;color:#0a2a6b">Переглянути актуальний набір A1–A2 →</a></p>
     </div>
 
@@ -2408,12 +2427,14 @@ header.hero{ margin-top:0 !important; }
       <h3>💻 Англійська для дітей онлайн</h3>
       <p>Заняття онлайн у міні-групах — зручно, з дому, за тією ж програмою, що й офлайн.</p>
       <p class="price">💰 370 zł / 12 занять</p>
+      <a class="offer-cta" href="#contact" data-course="англійська для дітей онлайн" onclick="document.getElementById('cf-message').value='Хочу записатися на курс: ' + this.getAttribute('data-course') + '.';">Записатися →</a>
     </div>
 
     <div class="offer is-blue">
       <h3>🇵🇱 Польська мова для іноземців</h3>
       <p>Індивідуальні та групові заняття — програма підбирається під ваш рівень і мету.</p>
       <p class="price">💰 Вартість — за домовленістю</p>
+      <a class="offer-cta" href="#contact" data-course="польська мова для іноземців" onclick="document.getElementById('cf-message').value='Хочу записатися на курс: ' + this.getAttribute('data-course') + '.';">Записатися →</a>
     </div>
 
   </div>

@@ -739,6 +739,19 @@ details[open] {
 .offer:hover {
   transform: translateY(-4px);
 }
+.offer-cta {
+  display: block;
+  margin-top: 16px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: #1749c3;
+  color: #fff;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+.offer-cta:hover { background: #0a2a6b; }
+.offer-cta:focus-visible { outline: 3px solid #ffd84d; outline-offset: 3px; }
 .offer h3 {
   display: flex;
   align-items: center;
@@ -2157,7 +2170,7 @@ header.hero{ margin-top:0 !important; }
     <p style="margin: 0 0 10px; font-size: clamp(22px, 4vw, 32px); font-weight: 900;">🎁 Promocja: 50% zniżki do 20 grudnia</p>
     <p style="margin: 0 0 8px; color: #1a1a1a;">Dla nowych uczniów zapisujących się do grupy.</p>
     <p style="margin: 0 0 18px; color: #1a1a1a;">Zapisz się do 20 grudnia włącznie, aby skorzystać z oferty.</p>
-    <button type="button" onclick="document.getElementById('cf-message').value='Chcę zapisać dziecko na kurs grupowy. Interesuje mnie promocja -50%.'; document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="padding: 12px 22px; border: 0; border-radius: 999px; background: linear-gradient(135deg, #007bff 0%, #0056d2 100%); color: #fff; font: 800 16px Montserrat, sans-serif; cursor: pointer;">Zapisz się na kurs</button>
+    <a href="#kids-courses" onclick="document.getElementById('kids-courses').scrollIntoView({behavior:'smooth'})" style="display:inline-block; padding: 12px 22px; border-radius: 999px; background: linear-gradient(135deg, #007bff 0%, #0056d2 100%); color: #fff; font: 800 16px Montserrat, sans-serif; text-decoration:none;">Zobacz kursy</a>
   </div>
 
   <h1 class="hero-title">
@@ -2371,36 +2384,42 @@ header.hero{ margin-top:0 !important; }
       <h3>👧 Step 1 — Uczę się czytać po angielsku (7–8 lat)</h3>
       <p>Zajęcia w formie zabawy, podstawowa gramatyka i czytanie. Przyjemnie i skutecznie!</p>
       <p class="price">💰 2×50 min/tydz. — 370 zł/miesiąc</p>
+      <a class="offer-cta" href="#contact" data-course="Step 1 — angielski dla dzieci 7–8 lat" onclick="document.getElementById('cf-message').value='Chcę zapisać się na kurs: ' + this.getAttribute('data-course') + '.';">Zapisz się →</a>
     </div>
 
     <div class="offer is-blue">
       <h3>🧒 Step 2 — Angielski na szóstkę (9–11 lat)</h3>
       <p>Słownictwo, gramatyka, słuchanie i mówienie — wszystko w jednym kursie dla uczniów.</p>
       <p class="price">💰 2×50 min/tydz. — 370 zł/miesiąc</p>
+      <a class="offer-cta" href="#contact" data-course="Step 2 — angielski dla dzieci 9–11 lat" onclick="document.getElementById('cf-message').value='Chcę zapisać się na kurs: ' + this.getAttribute('data-course') + '.';">Zapisz się →</a>
     </div>
 
     <div class="offer is-yellow">
         <h3>👦 Step 3 — Ciekawy świat angielskiego (11–12 lat)</h3>
       <p>Więcej gramatyki, przydatnej leksyki i mówienia. Doskonalimy umiejętności!</p>
       <p class="price">💰 2×50 min/tydz. — 370 zł/miesiąc</p>
+        <a class="offer-cta" href="#contact" data-course="Step 3 — angielski dla dzieci 11–12 lat" onclick="document.getElementById('cf-message').value='Chcę zapisać się na kurs: ' + this.getAttribute('data-course') + '.';">Zapisz się →</a>
     </div>
 
     <div class="offer is-blue">
     <h3>🎓 Angielski dla nastolatków (13–17 lat)</h3>
       <p>Przygotowanie do egzaminów. Czytanie, mówienie, słuchanie i pisanie na wyższym poziomie.</p>
       <p class="price">💰 2×60 min/tydz. — 380 zł/miesiąc</p>
+    <a class="offer-cta" href="#contact" data-course="angielski dla nastolatków 13–17 lat" onclick="document.getElementById('cf-message').value='Chcę zapisać się na kurs: ' + this.getAttribute('data-course') + '.';">Zapisz się →</a>
     </div>
 
     <div class="offer is-yellow">
     <h3>📝 Przygotowanie do egzaminu ósmoklasisty</h3>
       <p>30+ testów, strategie egzaminacyjne i jasne omówienie formatu.</p>
       <p class="price">💰 2×60 min/tydz. — 380 zł/miesiąc</p>
+    <a class="offer-cta" href="#contact" data-course="przygotowanie do egzaminu ósmoklasisty" onclick="document.getElementById('cf-message').value='Chcę zapisać się na kurs: ' + this.getAttribute('data-course') + '.';">Zapisz się →</a>
     </div>
 
     <div class="offer is-blue">
       <h3>🧑‍💼 Angielski dla dorosłych (A1–B1)</h3>
       <p>Elastyczne podejście, przyjazna atmosfera, nacisk na praktykę. Zacznij mówić pewnie!</p>
       <p class="price">💰 2×90 min/tydz. — 440 zł/mies., pakiet ucznia — 410 zł</p>
+      <a class="offer-cta" href="#contact" data-course="angielski dla dorosłych (A1–B1)" onclick="document.getElementById('cf-message').value='Chcę zapisać się na kurs: ' + this.getAttribute('data-course') + '.';">Zapisz się →</a>
       <p><a href="#adult-enrollment" style="font-weight:800;color:#0a2a6b">Zobacz aktualny nabór A1–A2 →</a></p>
     </div>
 
@@ -2408,12 +2427,14 @@ header.hero{ margin-top:0 !important; }
       <h3>💻 Angielski dla dzieci online</h3>
       <p>Zajęcia online w małych grupach — wygodnie, z domu, z tym samym programem co stacjonarnie.</p>
       <p class="price">💰 370 zł / 12 zajęć</p>
+      <a class="offer-cta" href="#contact" data-course="angielski dla dzieci online" onclick="document.getElementById('cf-message').value='Chcę zapisać się na kurs: ' + this.getAttribute('data-course') + '.';">Zapisz się →</a>
     </div>
 
     <div class="offer is-blue">
       <h3>🇵🇱 Język polski dla obcokrajowców</h3>
       <p>Zajęcia indywidualne i grupowe — program dobierany pod Twój poziom i cel.</p>
       <p class="price">💰 Cena ustalana indywidualnie</p>
+      <a class="offer-cta" href="#contact" data-course="język polski dla obcokrajowców" onclick="document.getElementById('cf-message').value='Chcę zapisać się na kurs: ' + this.getAttribute('data-course') + '.';">Zapisz się →</a>
     </div>
 
   </div>
